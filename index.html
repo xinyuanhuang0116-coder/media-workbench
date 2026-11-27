@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>线下媒介投放工作台</title>
+<style>
+:root{--bg:#f4f6fa;--paper:#fff;--ink:#18233b;--muted:#69768e;--line:#e6ebf3;--blue:#2856ec;--nav:#111b31;--teal:#0b886e}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,-apple-system,"PingFang SC",sans-serif}button,select,input,textarea{font:inherit}button{cursor:pointer}aside{position:fixed;inset:0 auto 0 0;width:222px;background:var(--nav);color:#a6b4ce;display:flex;flex-direction:column;padding:25px 16px}.brand{display:flex;align-items:center;gap:11px;color:white;padding:0 7px 32px;font-weight:720;line-height:1.4}.logo{display:grid;place-items:center;background:#4168fa;border-radius:11px;width:38px;height:38px;font-size:22px;color:white}.brand small,.side-foot small{display:block;color:#9cacc9;font-size:11px;font-weight:500}.nav-label{font-size:11px;letter-spacing:2px;padding:0 12px;margin-bottom:9px}nav button{display:flex;align-items:center;gap:13px;text-align:left;width:100%;background:none;border:0;color:inherit;padding:10px 12px;border-radius:8px;margin-bottom:5px}nav button:hover,nav button.on{background:#233a75;color:#fff}nav i{font-style:normal;width:20px;text-align:center;font-size:17px}.side-foot{margin-top:auto;border-top:1px solid #303b52;padding:15px 8px 0;color:white}main{margin-left:222px}.top{height:64px;background:white;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:0 30px;color:var(--muted)}.badge,.pill{display:inline-block;background:#eef2ff;color:#3553b6;border-radius:20px;padding:3px 10px;font-size:12px;white-space:nowrap}.pill.good{background:#e8f7ef;color:#08775b}.pill.wait{background:#fff3dc;color:#8e5712}.page{padding:24px 30px 42px;max-width:1600px;margin:auto}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;border-radius:15px;background:radial-gradient(ellipse at 90% 5%,#3565ed,transparent 55%),linear-gradient(115deg,#172e72,#214bb8);color:white;padding:23px 27px;margin-bottom:18px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;right:10%;top:-115px;width:290px;height:290px;border:1px solid #ffffff26;border-radius:50%;box-shadow:0 0 0 28px #ffffff0c,0 0 0 57px #ffffff0b;pointer-events:none}.hero>*{position:relative;z-index:1}.eyebrow{font-size:10px;letter-spacing:2.4px;color:#b8ccff;font-weight:700}.hero h1,h1{margin:4px 0;font-size:27px;letter-spacing:.2px}.hero p{color:#d4e0ff;margin:4px 0}.row,.filters,.section-head{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.section-head{justify-content:space-between;margin:0 0 12px}.section-head h2,h2{margin:0;font-size:17px}.btn{background:white;color:var(--ink);border:1px solid #dbe2ef;border-radius:8px;padding:7px 13px;white-space:nowrap}.btn:hover{border-color:var(--blue)}.primary{background:var(--blue);color:white;border-color:var(--blue)}.hero .primary{background:white;color:#2349b8;border-color:white}.link{background:none;border:0;color:#2454d2;padding:0;text-align:left}.link:hover{text-decoration:underline}.muted{color:var(--muted)}.small{font-size:12px}.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:17px 18px;min-width:0}.filters{margin-bottom:16px}.filters strong{margin-right:3px}input,select,textarea{min-width:0;color:var(--ink);background:white;border:1px solid #dce3ee;border-radius:7px;padding:7px 9px}textarea{width:100%;min-height:75px}.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}.kpi small{color:var(--muted);font-weight:600}.kpi b{display:block;font-size:27px;margin:4px 0;letter-spacing:-.4px}.kpi-icon{float:right;background:#edf2ff;color:#335ae3;border-radius:8px;padding:3px 8px}.charts{display:grid;grid-template-columns:1fr 1.18fr;gap:15px;margin-bottom:16px}.legend{display:flex;gap:12px;flex-wrap:wrap}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.bar-row{display:grid;grid-template-columns:85px 1fr 34px;gap:9px;align-items:center;margin:12px 0}.track{height:8px;background:#edf1f8;border-radius:20px;overflow:hidden}.bar{height:100%;border-radius:20px;background:#4970f4}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}th{font-size:12px;color:var(--muted);background:#f6f8fc;font-weight:650}th,td{padding:10px 12px;border-bottom:1px solid #edf0f6}tbody tr:last-child td{border-bottom:0}.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.tile{border:1px solid var(--line);background:#fbfcff;border-radius:9px;padding:12px}.tile strong{display:block}.empty{padding:22px;text-align:center;color:var(--muted)}details{border:1px solid var(--line);border-radius:8px;margin:10px 0}summary{cursor:pointer;padding:10px 13px;font-weight:680}.notice{background:#fff5df;color:#825718;padding:9px 12px;border-radius:8px;margin:8px 0}.subhead{margin:0 0 15px}.subhead p{margin:4px 0 0;color:var(--muted)}dialog{width:min(660px,calc(100% - 28px));max-height:90vh;border:1px solid var(--line);border-radius:14px;padding:0;box-shadow:0 18px 80px #111b3155}dialog::backdrop{background:#101c42aa}.modal-head,.modal-foot{display:flex;justify-content:space-between;align-items:center;padding:14px 19px;background:white}.modal-head{border-bottom:1px solid var(--line)}.modal-foot{justify-content:flex-end;gap:8px;border-top:1px solid var(--line)}.fields{padding:17px 19px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.field{display:grid;gap:4px;align-content:start;font-weight:600}.field.wide,.fields .wide{grid-column:1/-1}.field small{font-weight:400}.error{color:#b82b3f;margin:0}.toast{position:fixed;right:24px;bottom:24px;background:#182b56;color:white;padding:12px 17px;border-radius:9px;z-index:5}.score{font-size:29px;color:var(--blue);font-weight:750}.tabs{margin:0 0 14px}.tabs .on{border-color:var(--blue);color:var(--blue);background:#eef2ff}@media(max-width:1040px){aside{width:180px}main{margin-left:180px}.page,.top{padding-left:18px;padding-right:18px}.charts{grid-template-columns:1fr}.kpis{grid-template-columns:repeat(2,1fr)}}@media(max-width:690px){aside{position:static;width:auto;padding:12px}.brand{padding:0 4px 9px}.nav-label,.side-foot{display:none}nav{display:flex;overflow:auto}nav button{white-space:nowrap;width:auto;margin:0}main{margin:0}.top{height:47px}.page{padding:13px}.hero{padding:16px}.hero h1,h1{font-size:21px}.kpi b{font-size:21px}.fields{grid-template-columns:1fr}}
+
+:root{--bg:#f7f7f3;--ink:#202721;--muted:#626c64;--line:#dfe4dc;--blue:#245943;--teal:#356a52}
+aside{width:196px;background:#eef1ea;color:#46534a;border-right:1px solid #dce2d8;padding:22px 13px}
+.brand{color:var(--ink);padding:0 5px 29px;font-size:14px;gap:9px}
+.logo{background:#275540;width:32px;height:32px;font-size:15px;border-radius:6px}
+.brand small,.side-foot small{color:var(--muted);font-size:11px;margin-top:2px}
+.nav-label{letter-spacing:.03em;color:#647067;padding:0 9px;margin:0 0 5px}
+nav button{padding:8px 9px;gap:9px;border-radius:5px;margin-bottom:2px}
+nav button:hover,nav button.on{background:#dbe7dc;color:#204b37}
+nav button.on{font-weight:680}
+nav i{font-size:15px;width:16px}
+nav .nav-label{margin-top:20px}
+.side-foot{border-color:#d8dfd5;color:#49584e;padding-left:6px;font-size:12px}
+main{margin-left:196px}
+.top{height:51px;padding:0 26px;font-size:12px}
+.top .link{color:var(--muted)}
+.page{padding:25px 26px 38px;max-width:1440px}
+h1{font-size:25px;letter-spacing:0;font-weight:690}
+.subhead{margin-bottom:18px}
+.subhead p{font-size:13px}
+.card{border-radius:6px;padding:14px 15px;box-shadow:none}
+.section-head h2{font-size:15px}
+.btn,input,select,textarea{border-radius:5px;border-color:#d5ddd4}
+.primary{background:var(--blue);border-color:var(--blue)}
+.link{color:#225840}
+.pill,.badge{background:#eaf0e9;color:#395344;border-radius:4px;padding:2px 7px}
+.pill.good{background:#e4efe6;color:#28563d}
+.pill.wait{background:#f3eee1;color:#735a28}
+.filters{gap:8px;margin-bottom:12px}
+th{background:#f2f4ef;color:#4e5a50}
+th,td{border-color:#e8ece5;padding:9px 10px}
+tbody tr:hover{background:#f9faf7}
+.track{height:5px;background:#e6ece4}
+.bar{background:#57856c}
+.tile{border-radius:5px;background:#fafbf8}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0;margin:0 0 14px}
+.metric{padding:11px 15px;min-width:0}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric strong{display:block;font-size:22px;font-weight:680;line-height:1.45;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.metric small{display:block;color:var(--muted);font-size:11px}
+.breakdown{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:12px}
+.breakdown .card{align-self:start}
+.member-search{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.member-search input{width:min(270px,100%)}
+.member-meta{display:block;font-size:12px;color:var(--muted)}
+@media(max-width:900px){aside{width:166px}main{margin-left:166px}.page,.top{padding-left:15px;padding-right:15px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.metric:nth-child(3){border-left:0}.metric:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:690px){aside{width:auto;padding:11px;border-right:0;border-bottom:1px solid var(--line)}main{margin:0}.brand{padding:0 3px 9px}.nav-label{display:none}.top{height:40px}.page{padding:13px}.metric{padding:8px 11px}.metric strong{font-size:19px}}
+</style></head>
+<body><aside><div class="brand"><span class="logo" aria-hidden="true">媒</span><span>线下媒介工作台<small>投放运营</small></span></div><div class="nav-label">投放业务</div><nav id="nav"></nav><div class="side-foot">演示工作区<small>数据保存在当前浏览器</small></div></aside>
+<main><header class="top"><span>工作台　/　<strong id="crumb"></strong></span><button type="button" class="link" data-act="goto" data-key="accounts">账号管理</button></header><div class="page" id="app"></div></main>
+<dialog id="dialog"><form id="form"><div class="modal-head"><h2 id="modal-title"></h2><button class="btn" type="button" data-act="cancel" aria-label="关闭">×</button></div><div class="fields" id="fields"></div><div class="modal-foot"><button class="btn" type="button" data-act="cancel">取消</button><button class="btn primary" id="submit">保存</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const id=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Shanghai'}).format(new Date());
+const money=n=>'¥'+Number(n||0).toLocaleString('zh-CN',{maximumFractionDigits:2});
+const sum=(rows,key)=>rows.reduce((total,row)=>total+Number(row[key]||0),0);
+const uniq=items=>[...new Set(items)];
+const range=x=>esc(x.start)+' 至 '+esc(x.end);
+const overlap=(x,start,end)=>(!start||x.end>=start)&&(!end||x.start<=end);
+const covers=(outer,inner)=>outer.start<=inner.start&&outer.end>=inner.end;
+const status=(s,good=['投放中','已完成','合作中','已付款','已结项','年框内','有效','启用'])=>'<span class="pill '+(good.includes(s)?'good':'wait')+'">'+esc(s)+'</span>';
+const b=(label,act,key='',primary=false)=>'<button type="button" class="btn '+(primary?'primary':'')+'" data-act="'+act+'" data-key="'+esc(key)+'">'+esc(label)+'</button>';
+const link=(label,act,key)=>'<button type="button" class="link" data-act="'+act+'" data-key="'+esc(key)+'">'+esc(label)+'</button>';
+const empty=(s='暂无记录')=>'<div class="empty">'+esc(s)+'</div>';
+const table=(heads,rows)=>rows.length?'<div class="table-wrap"><table><thead><tr>'+heads.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>':empty();
+const panel=(title,body,actions='')=>'<section class="card"><div class="section-head"><h2>'+esc(title)+'</h2><div class="row">'+actions+'</div></div>'+body+'</section>';
+const head=(title,desc,actions='')=>'<div class="section-head subhead"><div><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div><div class="row">'+actions+'</div></div>';
+const prop=(label,value)=>'<div class="tile"><span class="muted small">'+esc(label)+'</span><strong>'+value+'</strong></div>';
+const names=['梯媒','公交车广告','电梯广告','LED 大屏','门禁道闸','户外灯牌','高铁站广告','机场广告','灯光秀','其他资源'];
+const templates={
+ m4:{dims:['地理位置与人流','屏幕与可视性','排期与播放条件','成本与性价比'],weights:[30,25,25,20]},
+ m6:{dims:['点位与人流','可视距离与视角','画面尺寸与照明','成本与性价比'],weights:[30,30,20,20]},
+ m9:{dims:['地标与传播潜力','视觉创意与呈现','档期与执行保障','成本与性价比'],weights:[30,25,25,20]}
+};
+const seed={
+ categories:names.map((name,i)=>({id:'m'+(i+1),name,parent:'',enabled:'启用'})),
+ campaigns:[{id:'a1',name:'双11',start:'2026-10-20',end:'2026-11-18'},{id:'a2',name:'618',start:'2026-06-01',end:'2026-06-20'},{id:'a3',name:'年货节',start:'2027-01-09',end:'2027-02-05'}],
+ projects:[
+ ['p1','双11核心城市线下投放','大促','a1','零售事业部','周宁','林晓','覆盖核心商圈与社区，提升大促认知',1280000,'2026-10-26','2026-11-15','投放中',68],
+ ['p2','双11城市地标联动','大促','a1','品牌市场部','陈羽','陈羽','扩大城市地标曝光',820000,'2026-11-01','2026-11-18','投放中',42],
+ ['p3','华南新品通勤触达','日常需求','','消费品事业部','王薇','王薇','触达重点通勤人群',360000,'2026-11-05','2026-11-28','筹备中',20],
+ ['p4','社区会员拉新计划','日常需求','','零售事业部','周宁','许阳','覆盖目标社区',180000,'2026-11-01','2026-11-25','投放中',35],
+ ['p5','618重点商圈曝光','大促','a2','品牌市场部','陈羽','林晓','重点商圈品牌曝光',640000,'2026-06-03','2026-06-20','已结项',100]
+ ].map(([id,name,type,campaign,division,requester,owner,goal,budget,start,end,state,progress])=>({id,name,type,campaign,division,requester,owner,goal,budget,start,end,state,progress})),
+ suppliers:[
+ ['s1','星曜户外传媒','深圳','华南','合作中',['m4','m6']],['s2','城际交通传媒','广州','华南','合作中',['m2','m7']],['s3','云幕数字文旅','上海','华东、华南','合作中',['m9','m4']],['s4','邻里场景传媒','深圳','华南','合作中',['m1','m5']],['s5','远行航旅传媒','上海','全国','合作中',['m8','m6']]
+ ].map(([id,name,city,region,state,categories])=>({id,name,city,region,state,categories})),
+ resources:[
+ ['r1','福田中心广场 LED 屏','m4','s1','深圳'],['r2','滨江商圈 LED 屏','m4','s3','上海'],['r3','深南大道户外灯牌','m6','s1','深圳'],['r4','外滩城市灯光秀','m9','s3','上海'],['r5','中心区电梯海报组合','m1','s4','深圳'],['r6','广州 BRT 车身广告','m2','s2','广州'],['r7','科创社区门禁道闸','m5','s4','深圳'],['r8','虹桥机场到达层灯箱','m8','s5','上海'],['r9','广州南站候车区广告','m7','s2','广州']
+ ].map(([id,name,category,supplier,city])=>({id,name,category,supplier,city})),
+ placements:[
+ ['l1','p1','r1','s1',420000,370000,'投放中','2026-11-02 完成首次现场巡检，屏幕播放正常。'],
+ ['l2','p1','r5','s4',230000,168000,'投放中','已收到供应商首批上刊照片。'],
+ ['l3','p1','r8','s5',280000,0,'待投放',''],
+ ['l4','p2','r4','s3',520000,260000,'投放中','已完成首场灯光秀验收。'],
+ ['l5','p2','r2','s3',260000,190000,'投放中',''],
+ ['l6','p3','r6','s2',190000,0,'待投放',''],
+ ['l7','p3','r9','s2',130000,0,'待投放',''],
+ ['l8','p4','r7','s4',145000,90000,'投放中',''],
+ ['l9','p5','r3','s1',190000,185000,'已完成','6 月 20 日完成下刊确认。'],
+ ['l10','p5','r1','s1',410000,402000,'已完成','']
+ ].map(([id,project,resource,supplier,budget,actual,state,monitor])=>({id,project,resource,supplier,budget,actual,state,monitor,quote:budget})),
+ contracts:[
+ ['c1','星曜户外 2026 年度框架合同','FW-2026-018','s1','年框合同','2026-01-01','2026-12-31','按批次结算，适用 LED 大屏及户外灯牌'],
+ ['c2','双11地标灯光秀执行协议','CT-2026-087','s3','项目合同','2026-10-20','2026-12-05',''],
+ ['c3','邻里社区媒介 2026 年框合同','FW-2026-026','s4','年框合同','2026-03-01','2026-12-31','适用梯媒，按月对账'],
+ ['c4','华南通勤场景投放协议','CT-2026-092','s2','项目合同','2026-10-22','2026-12-15','']
+ ].map(([id,name,code,supplier,type,start,end,policy])=>({id,name,code,supplier,type,start,end,policy,framework:type==='年框合同'?code:''})),
+ links:[['p1','c1'],['p5','c1'],['p2','c2'],['p1','c3'],['p3','c4']].map(([project,contract])=>({project,contract})),
+ frameworks:[{id:'f1',supplier:'s1',contract:'c1',start:'2026-01-01',end:'2026-12-31',categories:['m4','m6']},{id:'f2',supplier:'s4',contract:'c3',start:'2026-03-01',end:'2026-12-31',categories:['m1']}],
+ payments:[{id:'pay1',project:'p1',contract:'c1',name:'首期媒介执行款',amount:185000,due:'2026-11-03',state:'已付款'},{id:'pay2',project:'p2',contract:'c2',name:'执行验收尾款',amount:260000,due:'2026-11-28',state:'待付款'}],
+ evaluations:[]
+};
+seed.placements.forEach(l=>Object.assign(l,{start:seed.projects.find(p=>p.id===l.project).start,end:seed.projects.find(p=>p.id===l.project).end}));
+let db;
+try{db=JSON.parse(localStorage.getItem('media-workbench-v11'))||seed}catch{db=seed}
+const accountRoles=['管理员','运营人员','只读成员'];
+const defaultAccounts=[
+ {id:'u1',name:'林晓',username:'lin.xiao',division:'零售事业部',role:'管理员',state:'启用'},
+ {id:'u2',name:'陈羽',username:'chen.yu',division:'品牌市场部',role:'运营人员',state:'启用'},
+ {id:'u3',name:'许阳',username:'xu.yang',division:'零售事业部',role:'只读成员',state:'停用'}
+];
+db.accounts??=defaultAccounts.map(account=>({...account}));
+const get=(type,key)=>db[type].find(x=>x.id===key);
+const label=(type,key)=>esc(get(type,key)?.name||'—');
+const contractState=(c,date=today())=>date<c.start?'待生效':date>c.end?'已过期':'有效';
+const isFramework=(supplier,period,category)=>db.frameworks.some(f=>{
+ const c=get('contracts',f.contract);
+ return f.supplier===supplier&&c?.supplier===supplier&&c.type==='年框合同'&&covers(f,period)&&covers(c,period)&&(!category||f.categories.includes(category));
+});
+const projectPlacements=key=>db.placements.filter(l=>l.project===key);
+const projectContracts=key=>db.links.filter(x=>x.project===key).map(x=>get('contracts',x.contract)).filter(Boolean);
+const linkedProjects=key=>db.links.filter(x=>x.contract===key).map(x=>get('projects',x.project)).filter(Boolean);
+const contractNotes=(p,c)=>{
+ const matches=projectPlacements(p.id).filter(l=>l.supplier===c.supplier);
+ if(!matches.length)return ['项目暂无该供应商的投放明细',...(!covers(c,p)?['项目档期超出合同有效期']:[])];
+ return matches.filter(l=>!covers(c,l)).map(l=>(get('resources',l.resource)?.name||'资源')+'档期超出合同有效期');
+};
+function save(message='已保存'){
+ try{localStorage.setItem('media-workbench-v11',JSON.stringify(db));return true}
+ catch{toast('本地存储空间不足，无法保存');return false}
+}
+function toast(message){
+ document.querySelector('.toast')?.remove();
+ const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=message;
+ document.body.append(t);setTimeout(()=>t.remove(),3200);
+}
+function commit(change,message='已保存'){
+ const before=JSON.stringify(db);
+ change();
+ if(!save()){db=JSON.parse(before);return false}
+ render();toast(message);return true;
+}
+const pages={dash:['▦','全局看板'],projects:['▣','项目管理'],resources:['▧','媒介资源'],contracts:['▤','合同管理'],suppliers:['◇','供应商管理'],evaluation:['✧','资源评估'],finance:['◫','付款与结项'],accounts:['▥','账号管理']};
+let page='dash',detail='',resourceTab='resources',evalCat='m4';
+const filters={type:'',campaign:'',division:'',from:'',to:''};
+const sf={framework:'',category:'',city:'',region:'',state:'',project:'',contract:'',date:today()};
+const options=(values,selected)=>values.map(v=>{
+ const [key,text]=Array.isArray(v)?v:[v,v];
+ return '<option value="'+esc(key)+'" '+(key===selected?'selected':'')+'>'+esc(text)+'</option>';
+}).join('');
+const choices=(type,predicate=()=>true)=>db[type].filter(predicate).map(x=>[x.id,x.name]);
+const sel=(name,values,value,group='filter')=>'<select aria-label="'+esc(name)+'" data-'+group+'="'+esc(name)+'">'+options(values,value)+'</select>';
+const inputFilter=(name,value,group='filter')=>'<input type="date" aria-label="'+name+'" data-'+group+'="'+name+'" value="'+esc(value)+'">';
+const filtered=()=>db.projects.filter(p=>(!filters.type||p.type===filters.type)&&(!filters.campaign||p.campaign===filters.campaign)&&(!filters.division||p.division===filters.division)&&overlap(p,filters.from,filters.to));
+function projectFilters(){
+ return '<div class="filters '+(page==='dash'?'':'card')+'"><strong>筛选条件</strong>'+sel('type',[['','全部项目类型'],'大促','日常需求'],filters.type)+sel('campaign',[['','全部大促活动'],...choices('campaigns')],filters.campaign)+sel('division',[['','全部事业部'],...uniq(db.projects.map(p=>p.division))],filters.division)+'<span class="muted small">投放时间</span>'+inputFilter('from',filters.from)+'<span class="muted">至</span>'+inputFilter('to',filters.to)+b('重置','reset')+'</div>';
+}
+function projectTable(rows){
+ return table(['项目名称','项目类型','需求事业部','项目预算','执行进度','状态'],rows.map(p=>[
+ link(p.name,'project',p.id),p.type==='大促'?'<span class="pill">大促 · '+label('campaigns',p.campaign)+'</span>':'<span class="pill good">日常需求</span>',esc(p.division),money(p.budget),
+ '<div class="row"><div class="track" style="width:58px"><div class="bar" style="width:'+p.progress+'%"></div></div>'+p.progress+'%</div>',status(p.state)
+ ]));
+}
+function dashboard(){
+ const ps=filtered(),ls=db.placements.filter(l=>ps.some(p=>p.id===l.project));
+ const major=ps.filter(p=>p.type==='大促').length;
+ const progress=ps.length?Math.round(sum(ps,'progress')/ps.length):0;
+ const groups=db.categories.map(c=>[c,ls.filter(l=>get('resources',l.resource)?.category===c.id)]).filter(([,rows])=>rows.length).sort((a,b)=>b[1].length-a[1].length);
+ const metric=(title,value,note)=>'<div class="metric"><span class="muted small">'+title+'</span><strong>'+value+'</strong><small>'+note+'</small></div>';
+ const campaigns=db.campaigns.map(c=>[c,ps.filter(p=>p.campaign===c.id).length]).filter(([,n])=>n);
+ const campaignTable=table(['大促活动','项目数'],campaigns.map(([c,n])=>[esc(c.name),n]));
+ return head('全局看板','项目执行、预算与投放明细',b('＋ 新建项目','editProject','',true))+
+ '<div class="card metrics" aria-label="筛选结果汇总">'+metric('项目总数',ps.length,'大促 '+major+' 个 · 日常需求 '+(ps.length-major)+' 个')+
+ metric('项目总预算',money(sum(ps,'budget')),'实际费用 '+money(sum(ls,'actual')))+
+ metric('具体投放资源',ls.length,'覆盖 '+groups.length+' 类媒介')+
+ metric('平均项目进度',progress+'%','投放中 '+ps.filter(p=>p.state==='投放中').length+' 个')+'</div>'+
+ '<div class="stack">'+panel('项目执行台账',projectFilters()+projectTable(ps),'<span class="muted small">共 '+ps.length+' 个项目</span>'+b('项目管理','goto','projects'))+
+ panel('媒介资源汇总',table(['媒介类型','投放明细','预算','实际费用','供应商'],groups.map(([c,rows])=>[esc(c.name),rows.length,money(sum(rows,'budget')),money(sum(rows,'actual')),uniq(rows.map(l=>l.supplier)).length])))+
+ '<div class="breakdown">'+panel('大促活动分布',campaignTable)+
+ panel('事业部项目与预算',table(['事业部','项目数','项目预算'],uniq(ps.map(p=>p.division)).map(d=>[esc(d),ps.filter(p=>p.division===d).length,money(sum(ps.filter(p=>p.division===d),'budget'))])))+'</div></div>';
+}
+function projectPage(){
+ const p=get('projects',detail);
+ if(!p)return head('项目管理','按业务来源管理大促与日常投放',b('维护大促活动','campaignList')+b('＋ 新建项目','editProject','',true))+projectFilters()+panel('全部项目',projectTable(filtered()));
+ const ls=projectPlacements(p.id),cs=projectContracts(p.id);
+ const groups=uniq(ls.map(l=>get('resources',l.resource)?.category));
+ return head(p.name,p.type+' · '+p.division,b('返回项目','goto','projects')+b('编辑项目与进度','editProject',p.id,true))+
+ '<div class="stack">'+panel('项目概况','<div class="grid">'+[
+ ['项目分类',esc(p.type)+(p.campaign?' / '+label('campaigns',p.campaign):'')],['需求事业部 / 需求人',esc(p.division)+' / '+esc(p.requester)],['负责人',esc(p.owner)],['投放周期',range(p)],['项目预算',money(p.budget)],['项目进度',p.progress+'%　'+status(p.state)],['投放目标',esc(p.goal)]
+ ].map(args=>prop(...args)).join('')+'</div>')+
+ panel('投放资源明细',groups.length?groups.map(category=>{
+ const rows=ls.filter(l=>get('resources',l.resource)?.category===category);
+ return '<details open><summary>'+label('categories',category)+'　<span class="muted small">'+rows.length+' 条投放</span></summary>'+table(['具体资源','供应商','城市','投放日期','执行状态','预算 / 实际费用','年框','相关记录'],rows.map(l=>{
+ const r=get('resources',l.resource);
+ return [link(r.name,'editPlacement',l.id),link(get('suppliers',l.supplier).name,'supplier',l.supplier),esc(r.city),range(l),status(l.state),money(l.budget)+' / '+money(l.actual),status(isFramework(l.supplier,l,r.category)?'年框内':'年框外'),link('合同与监播','placementDetail',l.id)];
+ }))+'</details>';
+ }).join(''):empty('为项目添加第一条投放明细'),b('＋ 添加投放','addPlacement',p.id,true))+
+ panel('关联合同',table(['合同名称','供应商','有效期','匹配检查','操作'],cs.map(c=>[link(c.name,'contract',c.id),label('suppliers',c.supplier),range(c),esc(contractNotes(p,c).join('；')||'匹配'),link('解除关联','unlink',p.id+':'+c.id)])),b('＋ 关联合同','linkContract',p.id))+
+ panel('付款与结项',paymentTable(db.payments.filter(x=>x.project===p.id)),b('新增付款','addPayment',p.id)+b('结项与报告','closure',p.id))+'</div>';
+}
+function resourcesPage(){
+ return head('媒介资源','资源档案与分类字典独立维护，项目投放按档期记录',b(resourceTab==='resources'?'＋ 新增资源':'＋ 新增类型',resourceTab==='resources'?'editResource':'editCategory','',true))+
+ '<div class="row tabs">'+[['resources','资源档案'],['categories','类型字典']].map(([k,n])=>'<button class="btn '+(resourceTab===k?'on':'')+'" data-act="resourceTab" data-key="'+k+'">'+n+'</button>').join('')+'</div>'+
+ (resourceTab==='resources'?panel('资源清单',table(['具体资源','媒介类型','所属供应商','城市','评分模型'],db.resources.map(r=>[link(r.name,'editResource',r.id),label('categories',r.category),link(get('suppliers',r.supplier).name,'supplier',r.supplier),esc(r.city),templates[r.category]?link('查看评分','score',r.id):link('暂未配置评分模型','score',r.id)]))):
+ panel('媒介类型字典',table(['名称','父级分类','状态','资源数量','操作'],db.categories.map(c=>[esc(c.name),label('categories',c.parent),status(c.enabled),db.resources.filter(r=>r.category===c.id).length,link('编辑','editCategory',c.id)]))));
+}
+function contractsPage(){
+ const c=get('contracts',detail);
+ if(!c)return head('合同管理','集中管理合同档案与多项目复用关系',b('＋ 新增合同','editContract','',true))+
+ panel('合同列表',table(['合同名称','编号','供应商','类型','有效期','合同状态','关联项目'],db.contracts.map(c=>[link(c.name,'contract',c.id),esc(c.code),label('suppliers',c.supplier),esc(c.type),range(c),status(contractState(c)),linkedProjects(c.id).length])));
+ return head(c.name,esc(c.code)+' · '+c.type,b('返回合同','goto','contracts')+b('编辑合同','editContract',c.id,true))+'<div class="stack">'+
+ panel('合同档案','<div class="grid">'+[ ['供应商',link(get('suppliers',c.supplier).name,'supplier',c.supplier)],['合同有效期',range(c)],['状态',status(contractState(c))],['关联项目数量',linkedProjects(c.id).length],['年框合同编号',esc(c.framework||'—')],['年度合作政策',esc(c.policy||'—')],['合同附件',c.attachment?link(c.attachment.name,'attachment',c.id):'—'],['原文提取依据',esc(c.evidence||'—')]].map(args=>prop(...args)).join('')+'</div>')+
+ panel('全部关联项目',projectTable(linkedProjects(c.id)),b('＋ 关联项目','linkProject',c.id))+'</div>';
+}
+function suppliersPage(){
+ const s=get('suppliers',detail);
+ if(s)return head(s.name,s.city+' · '+s.region,b('返回供应商','goto','suppliers')+b('编辑档案','editSupplier',s.id,true))+'<div class="stack">'+
+ panel('供应商档案','<div class="grid">'+[['合作状态',status(s.state)],['当前年框状态',status(isFramework(s.id,{start:today(),end:today()})?'年框内':'年框外')],['媒介类型',s.categories.map(c=>label('categories',c)).join('、')||'—'],['服务区域',esc(s.region)]].map(args=>prop(...args)).join('')+'</div>')+
+ panel('年框合作与适用范围',table(['关联合同','合作有效期','适用媒介类型','合作政策','操作'],db.frameworks.filter(f=>f.supplier===s.id).map(f=>[link(get('contracts',f.contract).name,'contract',f.contract),range(f),f.categories.map(c=>label('categories',c)).join('、'),esc(get('contracts',f.contract).policy||'—'),link('编辑','editFramework',f.id)])),b('＋ 添加年框合作','addFramework',s.id,true))+
+ panel('关联项目',projectTable(db.projects.filter(p=>projectPlacements(p.id).some(l=>l.supplier===s.id)||projectContracts(p.id).some(c=>c.supplier===s.id))))+'</div>';
+ const date=sf.date||today(),period={start:date,end:date};
+ const supplierStatus=s=>isFramework(s.id,period,sf.category)?'年框内':'年框外';
+ const ss=db.suppliers.filter(s=>(!sf.framework||supplierStatus(s)===sf.framework)&&(!sf.category||s.categories.includes(sf.category)||db.resources.some(r=>r.supplier===s.id&&r.category===sf.category))&&(!sf.city||s.city===sf.city)&&(!sf.region||s.region.includes(sf.region))&&(!sf.state||s.state===sf.state)&&(!sf.project||projectPlacements(sf.project).some(l=>l.supplier===s.id)||projectContracts(sf.project).some(c=>c.supplier===s.id))&&(!sf.contract||db.contracts.some(c=>c.supplier===s.id&&contractState(c,date)===sf.contract)));
+ const select=(key,placeholder,values)=>sel(key,[['',placeholder],...values],sf[key],'sf');
+ return head('供应商管理','按合作日期和媒介类型判断年框覆盖范围',b('＋ 新增供应商','editSupplier','',true))+
+ '<div class="card filters"><strong>筛选条件</strong>'+select('framework','全部年框状态',['年框内','年框外'])+select('category','全部媒介类型',choices('categories'))+select('city','全部城市',uniq(db.suppliers.map(s=>s.city)))+select('region','全部服务区域',uniq(db.suppliers.flatMap(s=>s.region.split(/[、，,]/).map(r=>r.trim())).filter(Boolean)))+select('state','全部合作状态',['合作中','暂停合作'])+select('project','全部关联项目',choices('projects'))+select('contract','全部合同状态',['待生效','有效','已过期'])+'<span class="small muted">判断日期</span>'+inputFilter('date',sf.date,'sf')+'</div>'+
+ panel('供应商列表',table(['供应商','年框状态','城市','服务区域','媒介类型','合作状态'],ss.map(s=>[link(s.name,'supplier',s.id),status(supplierStatus(s)),esc(s.city),esc(s.region),s.categories.map(c=>label('categories',c)).join('、')||'—',status(s.state)])));
+}
+function evaluationPage(){
+ const r=get('resources',detail);
+ if(r){
+ const t=templates[r.category],e=db.evaluations.find(e=>e.resource===r.id);
+ return head(r.name,get('categories',r.category).name+' · '+r.city,b('返回评估','goto','evaluation')+(t?b('编辑评分','editScore',r.id,true):''))+
+ (t?'<div class="stack">'+panel('评分概况',e?'<div class="grid">'+prop('最终分（100 分制）',e.final===null?'待补充数据':'<span class="score">'+e.final+'</span>')+prop('加权分',e.base===null?'—':e.base)+prop('人工调整',esc(e.adjustment)+' 分')+prop('模板版本','V1.1')+'</div>':empty('该资源尚无评分记录'),e?b('导出评价报告','exportScore',r.id):'')+
+ panel('维度及评分依据',table(['评价维度','权重','维度分','评分依据'],t.dims.map((dim,i)=>[esc(dim),(e?.weights[i]??t.weights[i])+'%',e?.scores[i]??'—',esc(e?.evidence[i]||'—')]))+(e?'<div class="notice">'+esc(e.analysis)+'</div><p class="muted">'+esc(e.reason||'')+'</p>':''))+'</div>':
+ panel('评分模型',empty('暂未配置评分模型')));
+ }
+ const ts=[['m4','LED 大屏'],['m6','户外灯牌'],['m9','灯光秀'],['other','其他资源']];
+ const rs=db.resources.filter(r=>evalCat==='other'?!templates[r.category]:r.category===evalCat);
+ return head('媒介资源智能评估','首期支持 LED 大屏、户外灯牌、灯光秀三类专属评分模型')+
+ '<div class="row tabs">'+ts.map(([k,n])=>'<button class="btn '+(evalCat===k?'on':'')+'" data-act="evalTab" data-key="'+k+'">'+esc(n)+'</button>').join('')+'</div>'+
+ panel(evalCat==='other'?'其他媒介资源':'同类资源比较',table(['具体资源','城市','供应商','评分状态','最终分','操作'],rs.map(r=>{
+ const e=db.evaluations.find(e=>e.resource===r.id);
+ return [link(r.name,'score',r.id),esc(r.city),label('suppliers',r.supplier),!templates[r.category]?'暂未配置评分模型':e?(e.final===null?'待补充数据':'已评分'):'待评估',e?.final??'—',templates[r.category]?link(e?'查看 / 编辑':'开始评估',e?'score':'editScore',r.id):'—'];
+ })));
+}
+function paymentTable(rows){
+ return table(['付款事项','项目','合同','金额','计划日期','状态','操作'],rows.map(x=>[esc(x.name),link(get('projects',x.project).name,'project',x.project),label('contracts',x.contract),money(x.amount),esc(x.due),status(x.state),link('编辑','editPayment',x.id)]));
+}
+function financePage(){
+ return head('付款与结项','记录付款节点并生成内部版与对外版结项报告',b('＋ 新增付款','addPayment','',true))+'<div class="stack">'+
+ panel('付款台账',paymentTable(db.payments))+
+ panel('项目结项',table(['项目','状态','进度','结项操作'],db.projects.map(p=>[link(p.name,'project',p.id),status(p.state),p.progress+'%',link(p.closure?'查看报告':'填写结项','closure',p.id)])))+'</div>';
+}
+function render(){
+ $('nav').innerHTML=Object.entries(pages).map(([key,[icon,name]])=>(key==='accounts'?'<div class="nav-label">系统管理</div>':'')+'<button data-act="goto" data-key="'+key+'" class="'+(page===key?'on':'')+'" '+(page===key?'aria-current="page"':'')+'><i>'+icon+'</i>'+name+'</button>').join('');
+ $('crumb').textContent=pages[page][1];
+ $('app').innerHTML=({dash:dashboard,projects:projectPage,resources:resourcesPage,contracts:contractsPage,suppliers:suppliersPage,evaluation:evaluationPage,finance:financePage,accounts:accountsPage})[page]();
+}
+function go(next,key=''){page=next;detail=key;render();window.scrollTo(0,0)}
+const f=(key,title,type='text',extra={})=>({key,title,type,...extra});
+const selectField=(key,title,items,extra={})=>f(key,title,'select',{items,...extra});
+const dateFields=[f('start','开始日期','date'),f('end','结束日期','date')];
+const states=['筹备中','投放中','已完成','已结项'];
+const placementStates=['待投放','投放中','已完成','已暂停'];
+const optional={required:false};
+let onSubmit;
+function openForm(title,spec,values,handler,submit='保存'){
+ $('modal-title').textContent=title;$('submit').textContent=submit;$('submit').hidden=!handler;
+ $('fields').innerHTML=typeof spec==='string'?spec:spec.map(x=>{
+ const value=values[x.key]??'';
+ const attr='name="'+x.key+'" '+(x.required===false?'':'required ')+(x.min!==undefined?'min="'+x.min+'" ':'')+(x.max!==undefined?'max="'+x.max+'" ':'')+(x.type==='number'?'step="'+(x.step??'any')+'" ':'');
+ let input;
+ if(x.type==='select')input='<select '+attr+(x.multiple?'multiple size="5"':'')+'>'+(!x.multiple?options([['','请选择']],value):'')+x.items.map(item=>options([item],x.multiple&&value.includes(Array.isArray(item)?item[0]:item)?(Array.isArray(item)?item[0]:item):value)).join('')+'</select>';
+ else if(x.type==='textarea')input='<textarea '+attr+'>'+esc(value)+'</textarea>';
+ else input='<input type="'+x.type+'" '+attr+(x.type==='file'?'accept=".pdf,.doc,.docx,.txt,.png,.jpg,.jpeg"':'value="'+esc(value)+'"')+'>';
+ return '<label class="field '+(x.wide||x.type==='textarea'?'wide':'')+'" data-field="'+x.key+'">'+esc(x.title)+input+(x.hint?'<small class="muted">'+esc(x.hint)+'</small>':'')+'</label>';
+ }).join('')+'<div class="wide" id="form-notice"></div><p class="error wide" id="form-error" role="alert"></p>';
+ onSubmit=handler;
+ if(!$('dialog').open)$('dialog').showModal();
+}
+function formValues(){
+ const data=new FormData($('form')),result={};
+ for(const el of $('form').elements){
+ if(!el.name||el.disabled)continue;
+ result[el.name]=el.multiple?data.getAll(el.name):el.type==='number'?(el.value===''?null:Number(el.value)):el.type==='file'?el.files[0]:el.value.trim();
+ }
+ return result;
+}
+$('form').addEventListener('submit',async event=>{
+ event.preventDefault();
+ if(!onSubmit)return;
+ $('submit').disabled=true;
+ try{const result=await onSubmit(formValues());if(result!==false)$('dialog').close()}
+ catch(error){const target=$('form-error');if(target)target.textContent=error.message;else toast(error.message)}
+ finally{$('submit').disabled=false}
+});
+const validateRange=x=>{if(x.start>x.end)throw Error('开始日期必须早于或等于结束日期')};
+const requireText=(data,...fields)=>{if(fields.some(key=>!data[key]))throw Error('请填写必填字段')};
+function put(type,key,values,message){
+ return commit(()=>{
+ if(key)Object.assign(get(type,key),values);
+ else db[type].push({...values,id:id()});
+ },message);
+}
+function syncProjectForm(){
+ const form=$('form'),type=form.elements.namedItem('type'),campaign=form.elements.namedItem('campaign');
+ if(!type||!campaign)return;
+ const major=type.value==='大促';
+ campaign.required=major;campaign.disabled=!major;campaign.closest('label').hidden=!major;
+ campaign.closest('label').style.display=major?'grid':'none';
+}
+function editProject(key){
+ const p=get('projects',key)||{type:'日常需求',state:'筹备中',progress:0,start:today(),end:today()};
+ openForm(key?'编辑项目与进度':'新建项目',[
+ f('name','项目名称'),selectField('type','项目类型',['大促','日常需求']),selectField('campaign','大促活动',choices('campaigns'),{...optional,hint:'可在项目管理中新增大促活动'}),
+ f('division','需求事业部'),f('requester','需求提出人'),f('owner','项目负责人'),f('goal','投放目标','textarea'),f('budget','项目预算（元）','number',{min:0}),
+ ...dateFields,selectField('state','项目状态',states),f('progress','执行进度（%）','number',{min:0,max:100,step:1})],p,data=>{
+ requireText(data,'name','division','requester','owner','goal');validateRange(data);
+ if(data.type==='大促'&&!get('campaigns',data.campaign))throw Error('请选择大促活动');
+ if(data.type!=='大促')data.campaign='';
+ if(key&&projectPlacements(key).some(l=>!covers(data,l)))throw Error('项目周期须覆盖已录入的投放档期');
+ if(data.state==='已结项')data.progress=100;
+ return put('projects',key,data);
+ });syncProjectForm();
+}
+function campaignList(){
+ openForm('大促活动字典','<div class="wide">'+table(['活动名称','活动周期','关联项目','操作'],db.campaigns.map(a=>[esc(a.name),range(a),db.projects.filter(p=>p.campaign===a.id).length,link('编辑','editCampaign',a.id)]))+'<p>'+b('＋ 新增大促活动','editCampaign','',true)+'</p></div>',{},null);
+}
+function editCampaign(key){
+ openForm(key?'编辑大促活动':'新增大促活动',[f('name','活动名称'),...dateFields],get('campaigns',key)||{},data=>{
+ requireText(data,'name');validateRange(data);return put('campaigns',key,data);
+ });
+}
+function editCategory(key){
+ const c=get('categories',key)||{enabled:'启用'};
+ function validParent(candidate){
+  let current=candidate;
+  while(current){if(current===key)return false;current=get('categories',current)?.parent}
+  return true;
+ }
+ openForm(key?'编辑资源类型':'新增资源类型',[f('name','类型名称'),selectField('parent','父级类型',choices('categories',x=>validParent(x.id)),optional),selectField('enabled','状态',['启用','停用'])],c,data=>{
+ requireText(data,'name');if(db.categories.some(x=>x.id!==key&&x.parent===data.parent&&x.name===data.name))throw Error('同一父级下已存在此类型名称');
+ return put('categories',key,data);
+ });
+}
+function editResource(key){
+ const r=get('resources',key)||{};
+ openForm(key?'编辑资源档案':'新增资源档案',[f('name','具体资源名称'),selectField('category','所属媒介类型',choices('categories',c=>c.enabled==='启用'||c.id===r.category)),selectField('supplier','所属供应商',choices('suppliers')),f('city','投放城市'),f('notes','资源说明','textarea',optional)],r,data=>{
+ requireText(data,'name','city');
+ if(key&&db.placements.some(l=>l.resource===key)&&(data.supplier!==r.supplier||data.category!==r.category))throw Error('此资源已有投放记录。新增资源档案可用于新的供应商或媒介类型');
+ if(key&&db.evaluations.some(e=>e.resource===key)&&data.category!==r.category)throw Error('此资源已有评价记录，请为新类型另建档案');
+ return put('resources',key,data);
+ });
+}
+function editPlacement(key,project){
+ const l=get('placements',key),p=get('projects',l?.project||project);
+ const values=l||{start:p.start,end:p.end,state:'待投放',quote:0,budget:0,actual:0};
+ openForm(key?'编辑投放与监播':'添加投放资源',[
+ selectField('resource','具体资源',choices('resources',r=>get('categories',r.category)?.enabled==='启用'||r.id===l?.resource),{wide:true}),...dateFields,
+ f('quote','报价（元）','number',{min:0}),f('budget','投放预算（元）','number',{min:0}),f('actual','实际费用（元）','number',{min:0}),selectField('state','执行状态',placementStates),f('monitor','监播记录','textarea',optional)
+ ],values,data=>{
+ validateRange(data);
+ if(!covers(p,data))throw Error('投放档期须位于项目投放周期内');
+ const r=get('resources',data.resource);
+ return put('placements',key,{...data,project:p.id,supplier:r.supplier});
+ });
+ updateNotice();
+}
+function placementDetail(key){
+ const l=get('placements',key),r=get('resources',l.resource);
+ const cs=projectContracts(l.project).filter(c=>c.supplier===l.supplier);
+ openForm(r.name,'<div class="wide"><div class="grid">'+prop('供应商',label('suppliers',l.supplier))+prop('投放日期',range(l))+prop('报价',money(l.quote))+prop('年框适用',status(isFramework(l.supplier,l,r.category)?'年框内':'年框外'))+'</div><h3>相关合同</h3>'+table(['合同','有效期','档期检查'],cs.map(c=>[link(c.name,'contract',c.id),range(c),covers(c,l)?'有效期匹配':'超出合同有效期']))+'<h3>监播记录</h3><p>'+esc(l.monitor||'暂无监播记录')+'</p>'+b('编辑投放','editPlacement',l.id)+'</div>',{},null);
+}
+const readFile=(file,method)=>new Promise((resolve,reject)=>{
+ const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(Error('读取附件失败'));reader[method](file);
+});
+function editContract(key){
+ const c=get('contracts',key)||{type:'项目合同'};
+ openForm(key?'编辑合同档案':'新增合同档案',[
+ f('name','合同名称'),f('code','合同编号'),selectField('supplier','所属供应商',choices('suppliers')),selectField('type','合同类型',['项目合同','年框合同']),...dateFields,
+ f('framework','年框合同编号','text',optional),f('policy','年度合作政策','textarea',optional),
+ f('file','合同附件','file',{...optional,wide:true,hint:'可上传 PDF、Word、TXT 或图片。单个文件最多 1 MB。TXT 可试用字段定位。'}),
+ f('source','合同原文（可粘贴）','textarea',optional),f('evidence','原文定位与人工确认记录','textarea',optional)
+ ],c,async data=>{
+ requireText(data,'name','code');validateRange(data);
+ if(db.frameworks.some(x=>x.contract===key)&&(data.supplier!==c.supplier||data.type!=='年框合同'))throw Error('此合同已被年框合作引用，请保留所属供应商及年框类型');
+ if(db.contracts.some(x=>x.id!==key&&x.code===data.code))throw Error('该合同编号已存在');
+ if(data.file){
+ if(data.file.size>1024*1024)throw Error('附件不得超过 1 MB');
+ data.attachment={name:data.file.name,url:await readFile(data.file,'readAsDataURL')};
+ }
+ delete data.file;
+ return put('contracts',key,data);
+ });
+ const locate=document.createElement('div');locate.className='wide';locate.innerHTML=b('定位文本字段','extract')+' <span class="muted small">规则提取演示，候选值可人工核对和编辑</span>';
+ $('fields').querySelector('[data-field="evidence"]').before(locate);
+}
+async function extract(){
+ const form=$('form'),source=form.elements.source,file=form.elements.file.files[0];
+ if(!source.value.trim()&&file&&/\.txt$/i.test(file.name)&&file.size<=1024*1024)source.value=await readFile(file,'readAsText');
+ if(!source.value.trim()){toast('请粘贴合同原文或上传 TXT 附件');return}
+ const fields={name:'合同名称|协议名称',code:'合同编号|协议编号',start:'有效期开始|开始日期|生效日期',end:'有效期结束|结束日期|到期日期',framework:'年框合同编号',policy:'年度合作政策|合作政策'};
+ const lines=source.value.split(/\r?\n/),evidence=[];
+ lines.forEach((line,i)=>{
+ Object.entries(fields).forEach(([key,pattern])=>{
+ const match=line.match(new RegExp('^\\s*(?:'+pattern+')\\s*[：:]\\s*(.+)$'));
+ if(!match)return;
+ const candidate=match[1].trim();
+ if(form.elements[key].type==='date'&&!/^\d{4}-\d{2}-\d{2}$/.test(candidate))return;
+ form.elements[key].value=candidate;evidence.push('第 '+(i+1)+' 行 · '+line.trim());
+ });
+ });
+ if(evidence.length)form.elements.evidence.value=evidence.join('\n');
+ toast(evidence.length?'已定位 '+evidence.length+' 个字段，请核对后保存':'未匹配到字段，可手动整理并标注原文');
+}
+function linkContract(key,byContract=false){
+ const list=byContract?choices('projects',p=>!linkedProjects(key).some(x=>x.id===p.id)):choices('contracts',c=>!projectContracts(key).some(x=>x.id===c.id));
+ if(!list.length){toast('没有可新增的关联记录');return}
+ const field=byContract?'project':'contract';
+ openForm(byContract?'关联合同适用项目':'关联合同',[selectField(field,byContract?'选择项目':'选择合同',list,{wide:true})],{},data=>{
+ const project=byContract?data.project:key,contract=byContract?key:data.contract;
+ return commit(()=>{if(!db.links.some(x=>x.project===project&&x.contract===contract))db.links.push({project,contract})},'已保存项目与合同关联');
+ });
+ $('form').dataset.linkKey=key;
+}
+function updateNotice(){
+ const form=$('form'),notice=$('form-notice');if(!notice)return;
+ const {resource,contract,project}=form.elements;
+ const lkey=form.dataset.linkKey;
+ if(lkey&&(contract||project)){
+ const p=get('projects',project?.value||lkey),c=get('contracts',contract?.value||lkey);
+ if(p&&c)notice.innerHTML='<div class="notice">'+esc(contractNotes(p,c).join('；')||'供应商与投放档期匹配')+'</div>';
+ else notice.innerHTML='';
+ }else if(resource?.value&&form.elements.start&&form.elements.end){
+ const r=get('resources',resource.value);
+ const start=form.elements.start.value,end=form.elements.end.value;
+ notice.innerHTML='<div class="notice">供应商 '+label('suppliers',r.supplier)+(start&&end&&start<=end?' · '+(isFramework(r.supplier,{start,end},r.category)?'年框内':'年框外'):'')+'</div>';
+ }
+}
+function editSupplier(key){
+ openForm(key?'编辑供应商档案':'新增供应商',[
+ f('name','供应商名称'),f('city','所在城市'),f('region','服务区域'),selectField('state','合作状态',['合作中','暂停合作']),selectField('categories','合作媒介类型',choices('categories'),{...optional,multiple:true,wide:true,hint:'按住 Ctrl 或 ⌘ 可选择多项'})
+ ],get('suppliers',key)||{state:'合作中',categories:[]},data=>{
+ requireText(data,'name','city','region');return put('suppliers',key,data);
+ });
+}
+function editFramework(key,supplier){
+ const record=get('frameworks',key),s=get('suppliers',record?.supplier||supplier);
+ const items=choices('contracts',c=>c.supplier===s.id&&c.type==='年框合同');
+ if(!items.length){toast('请先为该供应商新增一份年框合同');return}
+ openForm(key?'编辑年框合作':'新增年框合作',[
+ selectField('contract','关联年框合同',items,{wide:true}),...dateFields,selectField('categories','年框适用媒介类型',choices('categories'),{multiple:true,wide:true,hint:'按住 Ctrl 或 ⌘ 可选择多项'})
+ ],record||{categories:[]},data=>{
+ validateRange(data);if(!data.categories.length)throw Error('至少选择一个适用媒介类型');
+ if(!covers(get('contracts',data.contract),data))throw Error('合作日期须位于所选年框合同有效期内');
+ return put('frameworks',key,{...data,supplier:s.id});
+ });
+}
+function editScore(key){
+ const r=get('resources',key),t=templates[r.category];
+ if(!t){go('evaluation',key);return}
+ const e=db.evaluations.find(e=>e.resource===key);
+ const values={adjustment:e?.adjustment??0,reason:e?.reason??''};
+ const spec=t.dims.flatMap((dim,i)=>{
+ Object.assign(values,{['weight'+i]:e?.weights[i]??t.weights[i],['score'+i]:e?.scores[i]??null,['evidence'+i]:e?.evidence[i]??''});
+ return [f('weight'+i,dim+' · 权重（%）','number',{min:0,max:100}),f('score'+i,dim+' · 维度分','number',{...optional,min:0,max:100}),f('evidence'+i,dim+' · 评分依据','text',{...optional,wide:true})];
+ });
+ openForm('评价 · '+r.name,[...spec,f('adjustment','人工调整分','number',{min:-100,max:100}),f('reason','人工调整说明','text',optional)],values,data=>{
+ const weights=t.dims.map((_,i)=>data['weight'+i]),scores=t.dims.map((_,i)=>data['score'+i]),evidence=t.dims.map((_,i)=>data['evidence'+i]);
+ if(Math.abs(weights.reduce((a,b)=>a+b,0)-100)>0.00001)throw Error('维度权重合计必须为 100%');
+ if(data.adjustment!==0&&!data.reason)throw Error('请填写人工调整说明');
+ const missing=t.dims.filter((_,i)=>weights[i]>0&&(scores[i]===null||!evidence[i]));
+ const base=missing.length?null:Math.round(scores.reduce((total,score,i)=>total+score*weights[i]/100,0)*100)/100;
+ const final=base===null?null:Math.round(Math.min(100,Math.max(0,base+data.adjustment))*100)/100;
+ const weak=t.dims.map((d,i)=>[d,scores[i],weights[i]]).filter(([,score,weight])=>weight>0&&score<60);
+ const analysis=missing.length?'待补充评分或依据：'+missing.join('、'):weak.length?'规则分析提示：建议核对较低分维度 '+weak.map(([d])=>d).join('、')+'。':'规则分析提示：所有参与计算的维度均达到 60 分。';
+ if(put('evaluations',e?.id,{resource:key,category:r.category,version:'V1.1',weights,scores,evidence,base,final,analysis,adjustment:data.adjustment,reason:data.reason})){
+ go('evaluation',key);return true;
+ }
+ return false;
+ });
+}
+function download(filename,content,mime='text/plain;charset=utf-8'){
+ const url=URL.createObjectURL(new Blob([content],{type:mime}));
+ const a=document.createElement('a');a.href=url;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function exportScore(key){
+ const r=get('resources',key),e=db.evaluations.find(e=>e.resource===key),t=templates[r.category];
+ download(r.name+'-评价报告.txt',['媒介资源评价报告',r.name,'模板版本 '+e.version,'最终评分 '+(e.final??'待补充数据'),...t.dims.map((d,i)=>d+' · '+e.weights[i]+'% · '+(e.scores[i]??'缺失')+' · '+(e.evidence[i]||'未填写依据')),'人工调整 '+e.adjustment+' 分 '+e.reason,e.analysis].join('\n'));
+}
+function editPayment(key,project){
+ const record=get('payments',key),values=record||{project:project||'',state:'待付款',due:today()};
+ openForm(key?'编辑付款计划':'新增付款计划',[
+ selectField('project','关联项目',choices('projects')),selectField('contract','关联合同',[],optional),f('name','付款事项'),f('amount','付款金额（元）','number',{min:0}),f('due','计划付款日期','date'),selectField('state','付款状态',['待付款','已付款'])
+ ],values,data=>{
+ requireText(data,'name');if(data.contract&&!projectContracts(data.project).some(c=>c.id===data.contract)&&!(record?.project===data.project&&record?.contract===data.contract))throw Error('请选择该项目已关联的合同');
+ return put('payments',key,data);
+ });
+ $('form').dataset.payment='1';
+ syncPayment(values.contract,record);
+}
+function syncPayment(selected='',record){
+ const form=$('form'),p=form.elements.project.value;
+ const contracts=projectContracts(p).map(c=>[c.id,c.name]);
+ if(record?.contract&&record.project===p&&!contracts.some(([cid])=>cid===record.contract))contracts.push([record.contract,get('contracts',record.contract).name+'（已解除项目关联）']);
+ form.elements.contract.innerHTML=options([['','无关联合同'],...contracts],selected);
+}
+function closure(key){
+ const p=get('projects',key);
+ openForm('项目结项 · '+p.name,[f('summary','对外版成果摘要','textarea'),f('review','内部复盘与改进事项','textarea'),f('closed','结项日期','date')],p.closure||{closed:today()},data=>{
+ requireText(data,'summary','review');
+ return put('projects',key,{closure:data,state:'已结项',progress:100},'已结项，可下载双版本报告');
+ },'保存并结项');
+ if(p.closure){
+ const el=document.createElement('div');el.className='row wide';
+ el.innerHTML=b('导出内部版','exportInternal',key)+b('导出对外版','exportExternal',key);$('fields').append(el);
+ }
+}
+function exportClosure(key,internal){
+ const p=get('projects',key),ls=projectPlacements(key);
+ const lines=['项目结项报告 · '+(internal?'内部版':'对外版'),p.name,'投放周期 '+p.start+' 至 '+p.end,'结项日期 '+p.closure.closed,'投放资源明细 '+ls.length+' 条','成果摘要',p.closure.summary];
+ if(internal)lines.push('项目预算 '+money(p.budget),'实际费用 '+money(sum(ls,'actual')),'已付金额 '+money(sum(db.payments.filter(x=>x.project===key&&x.state==='已付款'),'amount')),'内部复盘',p.closure.review);
+ download(p.name+'-结项报告-'+(internal?'内部版':'对外版')+'.txt',lines.join('\n'));
+}
+const accountFilter={query:'',role:'',state:''};
+function filteredAccounts(){
+ const query=accountFilter.query.toLowerCase();
+ return db.accounts.filter(a=>(!query||[a.name,a.username,a.division].some(v=>v.toLowerCase().includes(query)))&&
+ (!accountFilter.role||a.role===accountFilter.role)&&(!accountFilter.state||a.state===accountFilter.state));
+}
+function accountsPage(){
+ const rows=filteredAccounts();
+ const search='<form id="account-search" class="member-search"><input name="query" type="search" aria-label="搜索姓名、账号或事业部" placeholder="搜索姓名、账号或事业部" value="'+esc(accountFilter.query)+'">'+
+ '<select name="role" aria-label="角色">'+options([['','全部角色'],...accountRoles],accountFilter.role)+'</select>'+
+ '<select name="state" aria-label="状态">'+options([['','全部状态'],'启用','停用'],accountFilter.state)+'</select>'+
+ '<button class="btn" type="submit">查询</button>'+b('重置','resetAccounts')+'</form>';
+ return head('账号管理','维护成员资料、角色标记和账号状态',b('＋ 新增账号','editAccount','',true))+
+ panel('成员台账',search+table(['成员 / 登录名','事业部','角色','状态','操作'],rows.map(a=>[
+ '<strong>'+esc(a.name)+'</strong><span class="member-meta">'+esc(a.username)+'</span>',
+ esc(a.division),esc(a.role),status(a.state),'<div class="row">'+link('编辑','editAccount',a.id)+link(a.state==='启用'?'停用':'启用','toggleAccount',a.id)+'</div>'
+ ])), '<span class="muted small">共 '+rows.length+' 条</span>')+
+ '<p class="muted small">当前为本地演示，角色与状态用于台账记录。</p>';
+}
+function editAccount(key){
+ openForm(key?'编辑账号':'新增账号',[
+ f('name','成员姓名'),f('username','登录名','text',{hint:'使用 3–40 个字母、数字、点、下划线或连字符'}),f('division','所属事业部'),
+ selectField('role','角色',accountRoles),selectField('state','状态',['启用','停用'])
+ ],get('accounts',key)||{role:'运营人员',state:'启用'},data=>{
+ requireText(data,'name','username','division');
+ if(!/^[a-z0-9._-]{3,40}$/i.test(data.username))throw Error('请填写符合格式的登录名');
+ if(db.accounts.some(a=>a.id!==key&&a.username.toLowerCase()===data.username.toLowerCase()))throw Error('该登录名已存在');
+ return put('accounts',key,data,key?'账号已更新':'账号已新增');
+ });
+}
+function toggleAccount(key){
+ const a=get('accounts',key);
+ const state=a.state==='启用'?'停用':'启用';
+ openForm(state+'账号','<div class="wide">确认'+state+'成员 '+esc(a.name)+' 的账号记录？</div>',{},
+ ()=>put('accounts',key,{state},'账号已'+state),'确认'+state);
+}
+document.addEventListener('submit',event=>{
+ if(event.target.id!=='account-search')return;
+ event.preventDefault();
+ const fields=new FormData(event.target);
+ for(const key of Object.keys(accountFilter))accountFilter[key]=String(fields.get(key)).trim();
+ render();
+});
+const actions={
+ editAccount,toggleAccount,resetAccounts:()=>{Object.keys(accountFilter).forEach(key=>accountFilter[key]='');render()},
+ goto:go,project:key=>go('projects',key),supplier:key=>go('suppliers',key),contract:key=>go('contracts',key),score:key=>go('evaluation',key),
+ reset:()=>{Object.keys(filters).forEach(k=>filters[k]='');render()},
+ resourceTab:key=>{resourceTab=key;render()},evalTab:key=>{evalCat=key;render()},
+ editProject,campaignList,editCampaign,editCategory,editResource,editPlacement,addPlacement:key=>editPlacement('',key),placementDetail,
+ editContract,extract,attachment:key=>{
+ const attachment=get('contracts',key).attachment,a=document.createElement('a');
+ a.href=attachment.url;a.download=attachment.name;document.body.append(a);a.click();a.remove();
+ },
+ linkContract,linkProject:key=>linkContract(key,true),unlink:key=>{
+ const [project,contract]=key.split(':');
+ openForm('解除合同关联','<div class="wide">确认解除此项目与合同的关联？合同档案和其他项目的关联会保留。</div>',{},()=>commit(()=>{db.links=db.links.filter(x=>x.project!==project||x.contract!==contract)},'已解除关联'),'确认解除');
+ },
+ editSupplier,editFramework,addFramework:key=>editFramework('',key),editScore,exportScore,
+ editPayment,addPayment:key=>editPayment('',key),closure,exportInternal:key=>exportClosure(key,true),exportExternal:key=>exportClosure(key,false),
+ cancel:()=>$('dialog').close()
+};
+document.addEventListener('click',event=>{
+ const control=event.target.closest('[data-act]');if(!control)return;
+ const {act,key}=control.dataset;
+ if(['goto','project','supplier','contract','score'].includes(act)&&$('dialog').open)$('dialog').close();
+ if(!['extract','exportInternal','exportExternal'].includes(act)){
+ delete $('form').dataset.linkKey;delete $('form').dataset.payment;
+ }
+ Promise.resolve().then(()=>actions[act]?.(key||'')).catch(error=>toast(error.message));
+});
+document.addEventListener('change',event=>{
+ const el=event.target;
+ if(el.dataset.filter){filters[el.dataset.filter]=el.value;render()}
+ if(el.dataset.sf){sf[el.dataset.sf]=el.value;render()}
+ if(el.form===$('form')){
+ if(el.name==='type')syncProjectForm();
+ if(el.name==='project'&&$('form').dataset.payment)syncPayment();
+ updateNotice();
+ }
+});
+render();
+</script></body></html>
